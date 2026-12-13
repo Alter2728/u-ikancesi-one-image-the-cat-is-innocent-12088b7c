@@ -34,6 +34,11 @@ def main() -> int:
         raise ValueError("entry.png is not a PNG file")
     if os.path.getsize(src) > 1_048_576:
         raise ValueError("entry.png exceeds the 1 MiB gate")
+    # Revision after local gate review: also reject an empty or
+    # truncated asset, which would pass the signature check above
+    # only if it kept its first 8 bytes.
+    if os.path.getsize(src) < 1024:
+        raise ValueError("entry.png is suspiciously small")
     dst = os.path.join(out_dir, "entry.png")
     shutil.copyfile(src, dst)
     print(f"wrote {dst} ({os.path.getsize(dst)} bytes)")
