@@ -1,0 +1,36 @@
+{
+  "file": "entry.png",
+  "pass": true,
+  "checks": {
+    "size_within_limit": true,
+    "dimensions_within_limit": true,
+    "format_png_or_jpeg": true,
+    "contrast_ok": true,
+    "sharpness_ok": true,
+    "legible_at_300px": true
+  },
+  "metrics": {
+    "size_bytes": 194184,
+    "size_kib": 189.6,
+    "width": 1024,
+    "height": 1024,
+    "format": "PNG",
+    "mean_brightness": 182.26,
+    "contrast_std": 75.04,
+    "edge_density": 0.0511,
+    "sharpness_edge_std": 49.31,
+    "downscaled_300px": {
+      "contrast_std": 73.31,
+      "edge_density": 0.1476,
+      "contrast_retention": 0.977
+    }
+  },
+  "next_step": "Technical checks passed. Now view the image and score it with rubric-image.md (vision rubric below).",
+  "vision_rubric": [
+    "names the day with specific recognisable events",
+    "breadth of coverage",
+    "readable text and layout",
+    "faithful to the source events (no invented facts)",
+    "clean craft, legible at ~300px"
+  ]
+}
